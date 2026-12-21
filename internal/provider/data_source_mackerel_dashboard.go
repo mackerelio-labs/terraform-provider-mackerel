@@ -173,8 +173,9 @@ func schemaDashboardDataSource() schema.Schema {
 						"query": types.ListType{
 							ElemType: types.ObjectType{
 								AttrTypes: map[string]attr.Type{
-									"query":  types.StringType,
-									"legend": types.StringType,
+									"query":      types.StringType,
+									"legend":     types.StringType,
+									"is_stacked": types.BoolType,
 								},
 							},
 						},

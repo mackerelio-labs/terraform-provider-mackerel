@@ -80,8 +80,9 @@ type (
 		Expression types.String `tfsdk:"expression"`
 	}
 	DashboardGraphQuery struct {
-		Query  types.String `tfsdk:"query"`
-		Legend types.String `tfsdk:"legend"`
+		Query     types.String `tfsdk:"query"`
+		Legend    types.String `tfsdk:"legend"`
+		IsStacked types.Bool   `tfsdk:"is_stacked"`
 	}
 
 	DashboardWidgetValue struct {
@@ -365,8 +366,9 @@ func newDashboardWidgetGraph(w mackerel.Widget) (DashboardWidgetGraph, error) {
 		}}
 	case dashboardGraphTypeQuery:
 		g.Query = []DashboardGraphQuery{{
-			Query:  types.StringValue(w.Graph.Query),
-			Legend: types.StringValue(w.Graph.Legend),
+			Query:     types.StringValue(w.Graph.Query),
+			Legend:    types.StringValue(w.Graph.Legend),
+			IsStacked: types.BoolValue(w.Graph.IsStacked),
 		}}
 	default:
 		return g, fmt.Errorf("unsupported graph type: %s", w.Graph.Type)
@@ -444,9 +446,10 @@ func (g DashboardWidgetGraph) mackerelWidget() mackerel.Widget {
 		}
 	} else if len(g.Query) == 1 {
 		w.Graph = mackerel.Graph{
-			Type:   dashboardGraphTypeQuery,
-			Query:  g.Query[0].Query.ValueString(),
-			Legend: g.Query[0].Legend.ValueString(),
+			Type:      dashboardGraphTypeQuery,
+			Query:     g.Query[0].Query.ValueString(),
+			Legend:    g.Query[0].Legend.ValueString(),
+			IsStacked: g.Query[0].IsStacked.ValueBool(),
 		}
 	} else {
 		panic(fmt.Sprintf("invalid graph: %+v", g))
