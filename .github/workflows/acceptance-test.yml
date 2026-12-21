@@ -3,6 +3,7 @@ name: acceptance test
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   acceptance-test:
