@@ -162,6 +162,7 @@ resource "mackerel_dashboard" "alert_status" {
 * `query` - The query graph.
   * `query` - (Required) The PromQL-style query.
   * `legend` - The query legend.
+  * `is_stacked` - Whether the graph is a stacked or line chart. If true, it will be a stacked graph. Defaults to `false`.
 * `legend_list` - The list of metric names to display in the graph. Only the specified metric names will be shown. If not set, all metrics are displayed. Only valid for host graphs and service graphs.
 * `reference_lines` - The reference line of the graph. Only one reference line can be specified.
   * `label` - (Required) The label of the reference line. It must contain at least one non-whitespace character and must be 32 characters or less.

@@ -68,6 +68,7 @@ func TestAccDataSourceMackerelDashboardGraph(t *testing.T) {
 						resource.TestCheckResourceAttr(dsName, "graph.2.title", "test graph query"),
 						resource.TestCheckResourceAttr(dsName, "graph.2.query.0.query", "container.cpu.utilization{k8s.deployment.name=\"httpbin\"}"),
 						resource.TestCheckResourceAttr(dsName, "graph.2.query.0.legend", "{{k8s.node.name}}"),
+						resource.TestCheckResourceAttr(dsName, "graph.2.query.0.is_stacked", "true"),
 						resource.TestCheckResourceAttr(dsName, "graph.2.range.0.relative.0.period", "3600"),
 						resource.TestCheckResourceAttr(dsName, "graph.2.range.0.relative.0.offset", "1800"),
 						resource.TestCheckResourceAttr(dsName, "graph.2.layout.0.x", "0"),
@@ -265,6 +266,7 @@ resource "mackerel_dashboard" "foo" {
     query {
       query = "container.cpu.utilization{k8s.deployment.name=\"httpbin\"}"
       legend = "{{k8s.node.name}}"
+      is_stacked = true
     }
     range {
       relative {

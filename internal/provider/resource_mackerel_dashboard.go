@@ -311,9 +311,10 @@ const (
 	schemaDashboardGraph_expressionDesc            = "The expression graph."
 	schemaDashboardGraph_expression_expressionDesc = "The expression representing the graph."
 
-	schemaDashboardGraph_queryDesc        = "The query graph."
-	schemaDashboardGraph_query_queryDesc  = "The PromQL-style query."
-	schemaDashboardGraph_query_legendDesc = "The query legend."
+	schemaDashboardGraph_queryDesc           = "The query graph."
+	schemaDashboardGraph_query_queryDesc     = "The PromQL-style query."
+	schemaDashboardGraph_query_legendDesc    = "The query legend."
+	schemaDashboardGraph_query_isStackedDesc = "Whether the graph is stacked or line graph."
 
 	schemaDashboardGraph_referenceLinesDesc       = "The reference line of the graph. Only one reference line can be specified."
 	schemaDashboardGraph_referenceLines_labelDesc = "The label of the reference line. It must contain at least one non-whitespace character and must be 32 characters or less."
@@ -458,6 +459,12 @@ var schemaDashboardResource_graph = schema.ListNestedBlock{
 							Optional:    true,
 							Computed:    true,
 							Default:     stringdefault.StaticString(""),
+						},
+						"is_stacked": schema.BoolAttribute{
+							Description: schemaDashboardGraph_query_isStackedDesc,
+							Optional:    true,
+							Computed:    true,
+							Default:     booldefault.StaticBool(false),
 						},
 					},
 				},
